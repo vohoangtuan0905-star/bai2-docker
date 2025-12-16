@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  frontend:
+    build: ./frontend
+    container_name: frontend-html
+    ports:
+      - "8080:80"
+
+  backend:
+    build: ./backend
+    container_name: backend-node
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend/database.db:/app/database.db
